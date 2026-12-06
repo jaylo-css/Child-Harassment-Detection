@@ -293,14 +293,6 @@ Baseline engine on the held-out test split (89 conversations):
 
 ## Known limitations
 
-**Notification-based capture (Android)**
-* It only sees what appears in notifications. Muted chats, chats the child has open on screen, and
-  in-game chat in games that show it without notifications are missed.
-* Long messages may be truncated by the app that posts the notification.
-* There is no iPhone support (iOS does not allow third-party notification reading).
-* A Play Store release would need Google's parental-control / notification-listener disclosure and
-  review. Sideloaded installs need the "Allow restricted settings" step on Android 13+.
-
 **Detection**
 * English only. The text layer is isolated (`app/textproc`, `app/detection/rules/<lang>.yaml`) so
   Taglish can be added.
