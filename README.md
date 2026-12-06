@@ -276,7 +276,7 @@ Baseline engine on the held-out test split (89 conversations):
 
 ## Testing
 
-* **Backend:** 101 pytest tests:
+* **Backend:** 117 pytest tests:
   * parsers
   * rules
   * trajectory math
@@ -317,7 +317,10 @@ Baseline engine on the held-out test split (89 conversations):
 ## Repository layout
 
 ```
-app/            FastAPI app, detection layers, privacy, alerts, templates, static
+app/main.py     app factory and lifecycle (startup purge, stream engine)
+app/web/        routers: api.py (JSON API), ingest.py (WebSocket), dashboard.py (HTML); shared services
+app/detection/  three detection layers, stream engine, scorer
+app/            privacy, alerts, ingest parsers, templates, static
 android/        Android companion app (Kotlin/Compose)
 scripts/        generate_synthetic.py, train_baseline.py, evaluate.py
 data/synthetic/ generated labeled JSONL (deterministic; regenerate with `make seed`)
